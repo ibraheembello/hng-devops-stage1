@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    container_name: devops_api
+    restart: always # This is your process manager!
+    ports:
+      - "127.0.0.1:3001:3001" # Binds strictly to localhost so it cannot be accessed publicly
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
